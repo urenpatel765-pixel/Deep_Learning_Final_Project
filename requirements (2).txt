@@ -1,0 +1,193 @@
+# 📦 DEEP LEARNING PRACTICAL 6
+# Detailed Requirements, Environment Setup & Execution Guide
+
+## 👨‍🎓 Student Details
+- **Student Name:** Patel Uren Bhupendrabhai
+- **Course:** MCA
+- **Roll Number:** 11396
+- **Project:** Deep Learning Practical 6 — Opening the Transformer
+
+---
+
+## 1. Project Overview
+This practical project explores Transformer-based Natural Language Processing (NLP), progressing from the fundamental architecture and attention mechanisms to applied pretrained-model workflows.
+
+The notebook covers:
+- Transformer fundamentals and NLP pipeline
+- Tokenization and model input preparation
+- Scaled dot-product attention
+- Multi-head attention and positional encoding
+- Encoder, masking, decoder, and cross-attention concepts
+- Sentiment classification and evaluation
+- Sequence truncation and inference-cost experiments
+- Text generation and summarization
+- A mini NLP toolkit with input validation and test cases
+
+## 2. Hardware & Software Recommendations
+| Component | Recommended setup | Notes |
+|---|---|---|
+| Operating System | Windows 10/11, macOS, or Linux | Use a supported Python distribution |
+| Python | Python 3.10 or 3.11 recommended | Broad package compatibility |
+| Notebook environment | Jupyter Notebook or JupyterLab | Run notebook cells in sequence |
+| RAM | 8 GB minimum; 16 GB+ preferred | Model loading and data processing use memory |
+| Storage | Several GB of free space | Packages, cached models, and datasets |
+| CPU | Modern multi-core CPU | CPU execution is possible but may be slower |
+| GPU | Optional CUDA-compatible GPU | Can accelerate supported PyTorch workloads |
+| Internet | Recommended for first run | Downloads datasets and pretrained model files |
+
+**Compatibility note:** Newer Python versions may work if every dependency provides compatible builds. If installation or model imports fail, create a clean Python 3.10/3.11 environment.
+
+## 3. Python Dependencies
+Install the following packages. The versions are not strictly pinned so pip can resolve builds compatible with the current operating system and Python version.
+
+| Package | Purpose in project |
+|---|---|
+| `numpy` | Numerical arrays, vector operations, and mathematical calculations |
+| `pandas` | Dataset organization, data cleaning, and result tables |
+| `matplotlib` | Charts, plots, and visual result presentation |
+| `seaborn` | Statistical visualization and confusion-matrix heatmaps |
+| `scikit-learn` | Accuracy, precision, recall, F1-score, and confusion matrix |
+| `torch` | Tensor operations, model execution, and neural-network backend |
+| `transformers` | DistilBERT, GPT-2, T5, pretrained models, and tokenizers |
+| `datasets` | Dataset loading and processing, including IMDB reviews |
+| `jupyter` | Notebook interface and execution environment |
+| `ipython` | Interactive Python and notebook display features |
+| `ipywidgets` | Optional notebook widgets and interactive controls |
+| `tqdm` | Progress bars for dataset and evaluation loops |
+| `Pillow` | Image support for plots and notebook outputs |
+| `requests` | HTTP utilities if used by notebook helper code |
+
+## 4. Installation Commands
+
+### 4.1 Windows PowerShell
+```powershell
+py -3.11 -m venv .venv
+.venv\Scripts\activate
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+jupyter notebook
+```
+
+### 4.2 macOS / Linux Terminal
+```bash
+python3.11 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+jupyter notebook
+```
+
+### 4.3 Install manually without the requirements file
+```bash
+python -m pip install numpy pandas matplotlib seaborn scikit-learn torch transformers datasets jupyter ipython ipywidgets tqdm pillow requests
+```
+
+## 5. Dataset and Pretrained Model Requirements
+The project references the following dataset/model resources:
+
+### Dataset
+- **IMDB movie-review sentiment dataset**
+- Used for positive/negative sentiment classification and evaluation
+- The recorded Task 6 experiment uses a 200-review sample
+
+### Pretrained models
+- **DistilBERT:** sentiment classification, tokenizer/model inspection, and attention experiments
+- **GPT-2:** text generation experiment
+- **T5:** text summarization experiment
+
+The libraries may automatically download model weights, tokenizer files, and dataset data during first execution. Ensure internet access is available on first run or that all required resources are already cached.
+
+## 6. Notebook Execution Procedure
+1. Download or extract the project package.
+2. Open a terminal in the project folder.
+3. Create and activate the virtual environment.
+4. Install packages using `requirements.txt`.
+5. Start Jupyter Notebook or JupyterLab.
+6. Open `DEEP_LEARNING_PROJECT_6.ipynb`.
+7. Confirm that the selected notebook kernel uses the newly created environment.
+8. Choose **Restart Kernel**.
+9. Run all cells from the beginning in order.
+10. Wait for model/dataset loading and evaluation cells to complete.
+11. Check the printed outputs, tables, plots, and generated text.
+12. Confirm that the sentiment evaluation uses the intended review sample.
+13. Save the notebook after successful execution.
+14. Export HTML or PDF after the notebook outputs are complete.
+
+## 7. Environment and Version Recording
+For a reproducible project environment, record installed package versions:
+
+```bash
+python --version
+python -m pip --version
+python -m pip freeze > environment-lock.txt
+```
+
+For PyTorch environment details:
+
+```python
+import torch
+print("PyTorch version:", torch.__version__)
+print("CUDA available:", torch.cuda.is_available())
+if torch.cuda.is_available():
+    print("GPU:", torch.cuda.get_device_name(0))
+```
+
+Record whether the project ran on CPU or GPU, the Python version, and any important dataset/model settings in the final submission.
+
+## 8. Troubleshooting Guide
+
+### `ModuleNotFoundError`
+Activate the correct virtual environment and install the missing package. Make sure Jupyter uses the same environment.
+
+### Model or dataset download fails
+Check internet connectivity, the model/dataset repository availability, and cache-folder permissions. Retry after the connection is restored.
+
+### Tokenizer sequence-length warning
+For model inference, pass an explicit `max_length` and `truncation=True`. For token-count analysis, use a separate token-counting operation so the counting step does not unintentionally feed oversized inputs to the model.
+
+### Notebook runs slowly
+Run a small sample while debugging, reduce batch size where appropriate, and restore the assignment's required sample size for the final evaluation.
+
+### Memory or out-of-memory error
+Close unused applications, reduce batch size, or use a smaller model. Avoid changing the required final experiment without documenting the adjustment.
+
+### Notebook kernel does not find installed packages
+Install packages from the same environment used by the notebook, or select the correct kernel in Jupyter.
+
+### Dependency conflicts
+Use a fresh virtual environment and install the package list from this file instead of mixing global and project-specific packages.
+
+## 9. Reproducibility and Academic Submission Notes
+- Execute the full notebook from a clean kernel before submission.
+- Do not submit only code without the required outputs if the rubric expects results.
+- Confirm every chart and evaluation table is displayed correctly.
+- Preserve the expected dataset size and experiment settings.
+- Document random seeds if the notebook uses random sampling.
+- Report model metrics only after confirming the final notebook output.
+- Clearly identify GPT-2 factuality checks as manual/source-based review if they were assessed by a human.
+- Keep the source notebook, exported code, HTML, PDF report, and dependency guide together.
+- Add any instructor-required screenshots, viva recording, GitHub repository link, or cover-page forms separately.
+
+## 10. Package Contents
+| File | Description |
+|---|---|
+| `DEEP_LEARNING_PROJECT_6.ipynb` | Main practical notebook with code, explanations, and outputs |
+| `DEEP_LEARNING_PROJECT_6.py` | Exported Python code cells |
+| `DEEP_LEARNING_PROJECT_6.html` | HTML version of the notebook |
+| `DEEP_LEARNING_PROJECT_6_Report.pdf` | Detailed academic project report |
+| `README.md` | Project overview and quick-start information |
+| `requirements.txt` | Python package dependencies and setup guide |
+| `SUBMISSION_CHECKLIST.md` | Final pre-submission verification checklist |
+
+---
+
+## 11. Quick Setup Summary
+```bash
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+jupyter notebook
+```
+
+Open the main notebook, restart the kernel, and run all cells in order.
+
+**Prepared for MCA academic submission — Patel Uren Bhupendrabhai — Roll No. 11396**
